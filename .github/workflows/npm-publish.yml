@@ -1,0 +1,49 @@
+# Publishes the package to npm when a release is published; the release tag gives the version, so package.json never changes
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1 or newer
+      - name: Update npm
+        run: npm install --global npm@latest
+
+      # The tag without its leading v, so the release v1.0.1 publishes 1.0.1
+      - name: Take the version from the release tag
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
+
+      # A version npm already has is left alone, so a release made for it publishes nothing
+      - name: Check whether npm has this version
+        id: known
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if [ -n "$(npm view "$name@$version" version 2>/dev/null)" ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "npm already has $name@$version, nothing to publish."
+          fi
+
+      # Installing builds the package through its prepare script
+      - name: Install and build
+        if: steps.known.outputs.published != 'true'
+        run: npm install --no-package-lock
+
+      - name: Publish
+        if: steps.known.outputs.published != 'true'
+        run: npm publish --access public
