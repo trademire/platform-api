@@ -46,32 +46,15 @@ if (!res.success) {
 
 Every answer carries `success`, and a `message` when it fails. Private calls, such as `client.vaults.list()` or `client.strategies.list()`, answer for the pool your API key is bound to.
 
-## Two address shapes
+## The address
 
-The platform answers the same endpoints on two addresses. The short one carries the version in front of your API key, and the client calls it by default:
+The client calls each endpoint under `baseUrl`, with the version and your API key in front of it:
 
 ```
 https://trademire.ai/api/v1/{apiKey}/markets/list
 ```
 
-The longer feature address puts your API key first and stays open for integrations already built on it:
-
-```
-https://trademire.ai/api/platform-api/{apiKey}/v1/markets/list
-```
-
-`baseUrl` holds everything in front of those segments: `https://trademire.ai/api` for the short address, and `https://trademire.ai/api/platform-api` for the feature one, which also takes `addressStyle: "feature"`:
-
-```ts
-let client = new PlatformApiClient({
-  baseUrl:      "https://trademire.ai/api/platform-api",
-  addressStyle: "feature",
-  apiKey:       process.env.API_KEY!,
-  apiSecret:    process.env.API_SECRET!,
-});
-```
-
-Both reach the same servers, with the same rate limits and the same signature. `{apiKey}` is your public API key, the value sent in `X-API-Key`.
+`{apiKey}` is your public API key, the value sent in `X-API-Key`.
 
 ## Signing
 
