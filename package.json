@@ -1,0 +1,26 @@
+{
+  "name": "@trademire/platform-api",
+  "version": "1.0.0",
+  "description": "Client SDK for Platform API v1 endpoints with HMAC-SHA256 authentication",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trademire/platform-api.git"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "typescript": "^5.0.0"
+  }
+}
