@@ -74,6 +74,18 @@ export class StrategiesCategory {
     );
   }
 
+  // List the start and stop trail the platform keeps for a strategy, newest first: each lifecycle request with who asked and through which door, and each status change its node reported with its cause - the last 100 of each
+  async listStatusTrail(
+    strategyId: string,
+    options?: PagedEndpointOptions,
+  ): Promise<PlatformApiResponse> {
+    let resolved = this.client.resolvePoolKey(options?.poolKey);
+    return this.client.request(
+      '/strategy/' + encodeURIComponent(strategyId) + '/status-trail',
+      { poolKey: resolved, pagination: options?.pagination },
+    );
+  }
+
   // Update the runtime profile of a single strategy (optimistic via expectedHash)
   async setRuntimeProfile(
     strategyId: string,

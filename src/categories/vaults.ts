@@ -74,6 +74,18 @@ export class VaultsCategory {
     );
   }
 
+  // List the start and stop trail the platform keeps for a vault, newest first: each lifecycle request with who asked and through which door, and each status change its node reported with its cause - the last 100 of each
+  async listStatusTrail(
+    vaultId: string,
+    options?: PagedEndpointOptions,
+  ): Promise<PlatformApiResponse> {
+    let resolved = this.client.resolvePoolKey(options?.poolKey);
+    return this.client.request(
+      '/vault/' + encodeURIComponent(vaultId) + '/status-trail',
+      { poolKey: resolved, pagination: options?.pagination },
+    );
+  }
+
   // Update the runtime profile of a single vault (optimistic via expectedHash)
   async setRuntimeProfile(
     vaultId: string,

@@ -34,6 +34,9 @@ export interface ListFilters {
     symbolIn?: string[];
     assetKeyIn?: string[];
     marketKeyIn?: string[];
+
+    // Orders, balances and positions of parked vaults too, left out otherwise
+    showParkedItems?: boolean;
   };
   sorting?: {
     by?: string;

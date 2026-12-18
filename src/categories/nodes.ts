@@ -1,6 +1,7 @@
 import { PlatformApiClient } from '../client';
 import {
   PrivateEndpointOptions,
+  PagedEndpointOptions,
   ActionRequest,
   ActionResponse,
   PlatformApiResponse,
@@ -58,6 +59,18 @@ export class NodesCategory {
     return this.client.request(
       '/node/' + encodeURIComponent(nodeId) + '/runtime-profile',
       { poolKey: resolved },
+    );
+  }
+
+  // List the start and stop trail the platform keeps for a node, newest first: each lifecycle request with who asked and through which door, and each status change the node reported with its cause - the last 100 of each
+  async listStatusTrail(
+    nodeId: string,
+    options?: PagedEndpointOptions,
+  ): Promise<PlatformApiResponse> {
+    let resolved = this.client.resolvePoolKey(options?.poolKey);
+    return this.client.request(
+      '/node/' + encodeURIComponent(nodeId) + '/status-trail',
+      { poolKey: resolved, pagination: options?.pagination },
     );
   }
 
